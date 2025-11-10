@@ -14,7 +14,7 @@ contract DeployFundMe is Script {
         vm.startBroadcast();
         FundMe fundMe = new FundMe(ethUsdPriceFeed);
         vm.stopBroadcast();
-        
+
         return fundMe;
     }
 }
