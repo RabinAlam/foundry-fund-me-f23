@@ -6,9 +6,10 @@ import {DeployFundMe} from "../../script/DeployFundMe.s.sol";
 import {FundFundMe, WithdrawFundMe} from "../../script/Interactions.s.sol";
 import {FundMe} from "../../src/FundMe.sol";
 import {Test, console} from "forge-std/Test.sol";
+
 contract InterctionsTest is Test {
-     FundMe public fundMe;
-     DeployFundMe deployFundMe;
+    FundMe public fundMe;
+    DeployFundMe deployFundMe;
 
     address USER = makeAddr("user");
     uint256 constant SEND_VALUE = 0.1 ether;
@@ -21,7 +22,7 @@ contract InterctionsTest is Test {
         vm.deal(USER, STARTING_BALANCE);
     }
 
-     function testUserCanFundAndOwnerWithdraw() public {
+    function testUserCanFundAndOwnerWithdraw() public {
         uint256 preUserBalance = address(USER).balance;
         uint256 preOwnerBalance = address(fundMe.getOwner()).balance;
 
@@ -39,7 +40,4 @@ contract InterctionsTest is Test {
         assertEq(afterUserBalance + SEND_VALUE, preUserBalance);
         assertEq(preOwnerBalance + SEND_VALUE, afterOwnerBalance);
     }
-
-
-
 }

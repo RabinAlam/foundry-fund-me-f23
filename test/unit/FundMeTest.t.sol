@@ -78,7 +78,7 @@ contract FundMeTest is Test {
 
         vm.startPrank(fundMe.getOwner()); // c:100
         fundMe.withdraw(); // should hava spent gas
-            //assert
+        //assert
         uint256 endingFundMeBalance = address(fundMe).balance;
         uint256 endingOwnerBalance = fundMe.getOwner().balance;
         assertEq(endingFundMeBalance, 0);
